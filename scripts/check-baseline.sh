@@ -324,7 +324,7 @@ require_sha256 "$WRAPPER_JAR" "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66
 require_sha256 "$WRAPPER" "7bbfd5380175e2a5d096f5d78897f8a1f23448902c795a315ef0b2bb91515f28" "Wrapper properties must match the reviewed checksum contract."
 require_sha256 "$ROOT_DIR/scripts/verify-gradle-wrapper.sh" "7faa35602944d3c6d13268f18ab12e2c7b343adfe304cf5374a077cb1623d94d" "Wrapper verification script must match the reviewed runtime contract."
 require_sha256 "$ROOT_DIR/scripts/test-check-baseline.sh" "8d40b061cc8dda5059688e8c50539d89b7dece14ace893398ad7cbf3a1f8a872" "Hostile mutation test script must match the reviewed gate contract."
-require_sha256 "$COLD_START_TEST" "fd0879197cc6f339c73e9c0d1ff2a044cdbb4ffbd90718ac4fc1ad3715c8e777" "Crashlytics cold-start contract must match the reviewed test."
+require_sha256 "$COLD_START_TEST" "1e9c05a62c87240d36ff588aee5dfa98f5f0bfdb7477ebe0427952cef022f67a" "Crashlytics cold-start contract must match the reviewed test."
 require_sha256 "$COLD_START_MUTATION_TEST" "7fddf113646b36057ac645fe2a9a0c271c0993c5ceada3d6388ca2621bf3020b" "Crashlytics cold-start mutation suite must match the reviewed test."
 
 if [ "$(grep -Fc "maven { url 'https://jcenter.bintray.com' }" "$ROOT_BUILD")" -ne 2 ] || \

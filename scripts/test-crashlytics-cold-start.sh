@@ -3,8 +3,10 @@ set -eu
 
 ROOT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 
-python3 - "$ROOT_DIR" <<'PY'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$ROOT_DIR/scripts" python3 - "$ROOT_DIR" <<'PY'
 from pathlib import Path
+
+from java_source import read_java
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -44,7 +46,7 @@ if not required_components.issubset(component_names):
 
 if not application_path.is_file():
     fail("Process-owned Crashlytics Application class is missing.")
-application_source = application_path.read_text()
+application_source = read_java(application_path)
 if "extends Application" not in application_source:
     fail("CrashlyticsForAndroidWearApplication must extend android.app.Application.")
 if "public void onCreate()" not in application_source:
@@ -56,7 +58,7 @@ if application_source.index("super.onCreate();") > application_source.index("Cra
 
 if not initializer_path.is_file():
     fail("Shared Crashlytics initializer is missing.")
-initializer_source = initializer_path.read_text()
+initializer_source = read_java(initializer_path)
 required_initializer_contracts = (
     "public final class CrashlyticsInitializer",
     "private static boolean initialized;",
@@ -75,11 +77,11 @@ if initializer_source.index("Fabric.with(applicationContext, new Crashlytics());
     fail("Initialized state must only be recorded after Fabric accepts initialization.")
 
 java_sources = list((root / "mobile/src/main/java").rglob("*.java"))
-fabric_calls = sum(path.read_text().count("Fabric.with(") for path in java_sources)
+fabric_calls = sum(read_java(path).count("Fabric.with(") for path in java_sources)
 if fabric_calls != 1:
     fail("Exactly one production Fabric.with call must remain, owned by the shared initializer.")
 
-activity_source = activity_path.read_text()
+activity_source = read_java(activity_path)
 if activity_source.count("CrashlyticsInitializer.initialize(this);") != 1:
     fail("MainActivity must use the shared idempotent initializer for compatibility.")
 if "Fabric.with(" in activity_source:
@@ -87,7 +89,7 @@ if "Fabric.with(" in activity_source:
 if activity_source.index("super.onCreate(savedInstanceState);") > activity_source.index("CrashlyticsInitializer.initialize(this);"):
     fail("MainActivity must call super.onCreate before the compatibility initializer.")
 
-receiver_source = receiver_path.read_text()
+receiver_source = read_java(receiver_path)
 message_method = receiver_source[receiver_source.index("public void onMessageReceived"):receiver_source.index("private void sendCrashlyticsReport")]
 if message_method.index("PATH_CRASHLYTICS.equalsIgnoreCase") > message_method.index("DataMap.fromByteArray"):
     fail("Unsupported Wear message paths must be rejected before payload parsing or reporting.")
