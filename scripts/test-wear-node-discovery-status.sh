@@ -3,8 +3,10 @@ set -eu
 
 ROOT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 
-python3 - "$ROOT_DIR" <<'PY'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$ROOT_DIR/scripts" python3 - "$ROOT_DIR" <<'PY'
 from pathlib import Path
+
+from java_source import read_java
 import sys
 
 root = Path(sys.argv[1])
@@ -25,7 +27,7 @@ def fail(message):
 
 
 for path, diagnostic in senders:
-    source = path.read_text()
+    source = read_java(path)
     method_start = source.index("    private void sendMessage(")
     method = source[method_start:]
     status_guard = "nodes == null || nodes.getStatus() == null || !nodes.getStatus().isSuccess()"

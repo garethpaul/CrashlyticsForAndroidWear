@@ -4,12 +4,14 @@ set -eu
 ROOT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 HANDLER=${UNCAUGHT_HANDLER_SOURCE:-"$ROOT_DIR/wear/src/main/java/arno/di/loreto/crashlyticsforandroidwear/crashlytics/CrachlyticsWearUncaughtExceptionHandler.java"}
 
-python3 - "$HANDLER" <<'PY'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$ROOT_DIR/scripts" python3 - "$HANDLER" <<'PY'
 from pathlib import Path
+
+from java_source import read_java
 import sys
 
 source_path = Path(sys.argv[1])
-source = source_path.read_text(encoding="utf-8")
+source = read_java(source_path)
 
 def extract_block(text, opening_brace):
     depth = 0
