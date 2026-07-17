@@ -1,5 +1,15 @@
 # Changes
 
+## 2026-07-17
+
+- Pinned the reviewed contents of the five test runners that the baseline previously checked only for
+  existence, the executable bit, and their Makefile invocation, so a stubbed runner can no longer
+  keep `make check` green.
+- Closed two mutual-oracle gaps where a contract test was caught only by its own unpinned mutation
+  suite re-invoking it, so stubbing both halves of a pair collapsed the oracle silently.
+- Added eight hostile baseline mutations covering each stubbed runner, both collapsed oracle pairs,
+  and deletion of the Data Layer deadline test's execution line.
+
 ## 2026-06-26
 
 - Wear uncaught-exception forwarding failures cannot bypass previous default-handler delegation.
