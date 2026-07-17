@@ -107,6 +107,49 @@ expect_rejected "disabled-cold-start-mutations" '
   printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-crashlytics-cold-start-mutations.sh"
 '
 
+expect_rejected "disabled-data-layer-deadline-test" '
+  repo=$1
+  printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-data-layer-deadline.sh"
+'
+
+expect_rejected "removed-data-layer-deadline-execution" '
+  repo=$1
+  sed -i.bak "/^java -cp /d" "$repo/scripts/test-data-layer-deadline.sh"
+  rm "$repo/scripts/test-data-layer-deadline.sh.bak"
+'
+
+expect_rejected "disabled-uncaught-delegation-contract" '
+  repo=$1
+  printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-uncaught-handler-delegation.sh"
+'
+
+expect_rejected "disabled-uncaught-delegation-mutations" '
+  repo=$1
+  printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-uncaught-handler-delegation-mutations.sh"
+'
+
+expect_rejected "disabled-uncaught-delegation-oracle-pair" '
+  repo=$1
+  printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-uncaught-handler-delegation.sh"
+  printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-uncaught-handler-delegation-mutations.sh"
+'
+
+expect_rejected "disabled-node-discovery-contract" '
+  repo=$1
+  printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-wear-node-discovery-status.sh"
+'
+
+expect_rejected "disabled-node-discovery-mutations" '
+  repo=$1
+  printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-wear-node-discovery-status-mutations.sh"
+'
+
+expect_rejected "disabled-node-discovery-oracle-pair" '
+  repo=$1
+  printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-wear-node-discovery-status.sh"
+  printf "#!/usr/bin/env sh\nexit 0\n" >"$repo/scripts/test-wear-node-discovery-status-mutations.sh"
+'
+
 expect_rejected "removed-cold-start-test-dependencies" '
   repo=$1
   sed -i.bak "/test-crashlytics-cold-start/d" "$repo/Makefile"

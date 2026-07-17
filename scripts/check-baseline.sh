@@ -323,9 +323,14 @@ require_sha256 "$GRADLEW_BAT" "94102713eb8fb22d032397924c0f38ab2da783ba60d070543
 require_sha256 "$WRAPPER_JAR" "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172" "Wrapper JAR must match Gradle's published 8.14.5 checksum."
 require_sha256 "$WRAPPER" "7bbfd5380175e2a5d096f5d78897f8a1f23448902c795a315ef0b2bb91515f28" "Wrapper properties must match the reviewed checksum contract."
 require_sha256 "$ROOT_DIR/scripts/verify-gradle-wrapper.sh" "7faa35602944d3c6d13268f18ab12e2c7b343adfe304cf5374a077cb1623d94d" "Wrapper verification script must match the reviewed runtime contract."
-require_sha256 "$ROOT_DIR/scripts/test-check-baseline.sh" "8d40b061cc8dda5059688e8c50539d89b7dece14ace893398ad7cbf3a1f8a872" "Hostile mutation test script must match the reviewed gate contract."
+require_sha256 "$ROOT_DIR/scripts/test-check-baseline.sh" "1e9f63fe8e5676ad4ef597396770cbf35d293b25fcb147af49abe85d7ccba17a" "Hostile mutation test script must match the reviewed gate contract."
 require_sha256 "$COLD_START_TEST" "fd0879197cc6f339c73e9c0d1ff2a044cdbb4ffbd90718ac4fc1ad3715c8e777" "Crashlytics cold-start contract must match the reviewed test."
 require_sha256 "$COLD_START_MUTATION_TEST" "7fddf113646b36057ac645fe2a9a0c271c0993c5ceada3d6388ca2621bf3020b" "Crashlytics cold-start mutation suite must match the reviewed test."
+require_sha256 "$DATA_LAYER_DEADLINE_TEST" "531fa7fefc24b73ace3a25ef9b3cd126ca7c9c9f612206655c368b9cd044fd0a" "Data Layer deadline test must match the reviewed test, including its execution step."
+require_sha256 "$UNCAUGHT_DELEGATION_TEST" "27698eebbf2495f2a75b0ebaf6b8fa034d339eca3664591c6375f9fe37c5b6f1" "Uncaught-handler delegation contract must match the reviewed test."
+require_sha256 "$UNCAUGHT_DELEGATION_MUTATION_TEST" "9f528c839de340f8f25287e5827d4ca4483501402c06e4018721d8b61eac35fb" "Uncaught-handler delegation mutation suite must match the reviewed test."
+require_sha256 "$NODE_DISCOVERY_TEST" "fce6687c6ecb608602e413a8cab6c318f8eb0d78ed2d9d56dbb2f322d32afaf7" "Wear node discovery status contract must match the reviewed test."
+require_sha256 "$NODE_DISCOVERY_MUTATION_TEST" "9ff0b1cbd07b0ddbed2a525b0589075b010721e662392a66a4aa3cc314e7d796" "Wear node discovery mutation suite must match the reviewed test."
 
 if [ "$(grep -Fc "maven { url 'https://jcenter.bintray.com' }" "$ROOT_BUILD")" -ne 2 ] || \
    grep -Fq "jcenter()" "$ROOT_BUILD" || \
